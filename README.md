@@ -6,7 +6,9 @@ I built this project a little over a year ago as one of my first deep-learning p
 
 > **Note:** This README was written by Claude (Anthropic's AI assistant), which also helped restructure the original notebook into this repository.
 
-**Want to try it?** The trained model is included, so you don't need to download the dataset to use it. See [Try the model](#try-the-model).
+**Live demo:** [huggingface.co/spaces/Fuzzonaut/ecg-12lead-classifier](https://huggingface.co/spaces/Fuzzonaut/ecg-12lead-classifier). It runs entirely in your browser; pick a sample or upload your own ECG.
+
+**Want to try it locally?** The trained model is included, so you don't need to download the dataset to use it. See [Try the model](#try-the-model).
 
 ---
 
@@ -146,7 +148,7 @@ for r in predictor.predict(signal, age=81, sex="female")[:5]:
 
 Inputs can be any sampling rate; they are resampled to 100 Hz, and the first 10 seconds are used. Missing patient info is filled the same way as during training.
 
-**Host it for free.** Create a [Hugging Face Space](https://huggingface.co/new-space) with the *Gradio* SDK and upload `app.py`, `requirements.txt`, `ptbxl/`, `model/` and `samples/`. The Space builds itself and gives you a public link.
+**In the browser.** `python export_web.py` exports the model to ONNX (212 KB) and writes `web/`, a static page that runs it with ONNX Runtime Web. The page includes the 8 samples, WFDB and CSV upload, and a JavaScript port of the preprocessing (lead and metadata scaling, `scipy.signal.resample_poly`). On load it checks itself against the PyTorch model (max difference ~2e-7). This is the [live demo](https://huggingface.co/spaces/Fuzzonaut/ecg-12lead-classifier): a free *static* Hugging Face Space, since Gradio Spaces now need a paid PRO account. With PRO, the Gradio app also runs as a Space: upload `app.py`, `ptbxl/`, `model/`, `samples/` and a `requirements.txt` with `torch`, `wfdb`, `pandas`, `scipy`, `scikit-learn`, `matplotlib`.
 
 To regenerate `model/` and `samples/` after retraining, run `python export_model.py --data-dir data/ptb-xl`.
 
